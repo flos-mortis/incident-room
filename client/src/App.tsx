@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
+type ApiResponse = { message: string };
+
 function App() {
-	const [data, setData] = useState(null);
+	const [data, setData] = useState<ApiResponse | null>(null);
 	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {

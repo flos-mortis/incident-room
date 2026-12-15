@@ -1,0 +1,18 @@
+{
+  "name": "@incident-room/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./EventTypes": {
+      "types": "./EventTypes.ts",
+      "default": "./EventTypes.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "~6.0.3"
+  }
+}
