@@ -110,7 +110,7 @@ export function chooseRole(
 	};
 	roomMap.set(normalizedCode, updatedRoom);
 
-	return { ok: true, room: updatedRoom };
+	return { ok: true, room: toRoomState(updatedRoom) };
 }
 
 export function leaveRoom(code: string, playerId: string): LeaveRoomResponse {
