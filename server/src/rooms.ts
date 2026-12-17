@@ -3,6 +3,7 @@ import type {
 	ChooseRoleResponse,
 	CreateRoomResponse,
 	JoinRoomResponse,
+    LeaveRoomResponse,
 	PlayerRole,
 	RoomState,
 } from "@incident-room/shared/EventTypes";
@@ -16,10 +17,6 @@ type Room = {
 	code: string;
 	players: Player[];
 };
-
-export type LeaveRoomResponse =
-	| { ok: true; room: RoomState | null }
-	| { ok: false; error: "NOT_IN_ROOM" };
 
 const roomMap = new Map<string, Room>();
 const ROOM_CAPACITY = 2;
@@ -113,7 +110,7 @@ export function chooseRole(
 	};
 	roomMap.set(normalizedCode, updatedRoom);
 
-	return { ok: true };
+	return { ok: true, room: updatedRoom };
 }
 
 export function leaveRoom(code: string, playerId: string): LeaveRoomResponse {
