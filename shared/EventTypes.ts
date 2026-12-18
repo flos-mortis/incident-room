@@ -16,7 +16,7 @@ export type CreateRoomResponse = {
 
 export type JoinRoomResponse =
 	| { ok: true; room: RoomState }
-	| { ok: false; error: "ROOM_NOT_FOUND" | "ROOM_FULL" };
+	| { ok: false; error: "ROOM_NOT_FOUND" | "ROOM_FULL" | "INVALID_CODE" };
 
 export type ChooseRoleResponse =
 	| { ok: true; room: RoomState }
@@ -30,7 +30,7 @@ export type LeaveRoomResponse =
 export interface ClientToServerEvents {
 	createRoom: (ack: (response: CreateRoomResponse) => void) => void;
 	joinRoom: (code: string, ack: (response: JoinRoomResponse) => void) => void;
-	chooseRole: (role: PlayerRole, ack: (response: ChooseRoleResponse) => void) => void;
+	chooseRole: (role: PlayerRole | null, ack: (response: ChooseRoleResponse) => void) => void;
 	leaveRoom: (ack: (response: LeaveRoomResponse) => void) => void;
 }
 

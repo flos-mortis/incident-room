@@ -59,6 +59,10 @@ export function createRoom(): CreateRoomResponse {
 
 export function joinRoom(code: string, playerId: string): JoinRoomResponse {
 	const normalizedCode = normalizeCode(code);
+
+	if (!normalizeCode) {
+		return {ok: false, error: "INVALID_CODE"}
+	}
 	const room = roomMap.get(normalizedCode);
 
 	if (!room) {
@@ -85,7 +89,7 @@ export function joinRoom(code: string, playerId: string): JoinRoomResponse {
 export function chooseRole(
 	code: string,
 	playerId: string,
-	role: PlayerRole,
+	role: PlayerRole | null,
 ): ChooseRoleResponse {
 	const normalizedCode = normalizeCode(code);
 	const room = roomMap.get(normalizedCode);
@@ -95,9 +99,9 @@ export function chooseRole(
 		return { ok: false, error: "NOT_IN_ROOM" };
 	}
 
-	const roleTakenByAnotherPlayer = room.players.some(
-		(member) => member.id !== playerId && member.role === role,
-	);
+	const roleTakenByAnotherPlayer =
+		role !== null &&
+		room.players.some((member) => member.id !== playerId && member.role === role);
 	if (roleTakenByAnotherPlayer) {
 		return { ok: false, error: "ROLE_TAKEN" };
 	}

@@ -1,0 +1,39 @@
+.lobby {
+	max-width: 36rem;
+	margin: 2rem auto;
+	padding: 1rem;
+}
+
+.lobby section,
+.lobby header {
+	margin-bottom: 1.5rem;
+}
+
+.lobby form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.lobby input {
+	max-width: 100%;
+	padding: 0.4rem;
+}
+
+.lobby input[readonly] {
+	width: 100%;
+}
+
+.lobby button {
+	padding: 0.4rem 0.7rem;
+}
+
+.lobby button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.lobby [role="alert"] {
+	color: #a00000;
+}
