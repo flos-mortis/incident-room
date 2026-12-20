@@ -1,16 +1,5 @@
-import { PlayerRole } from "@incident-room/shared/EventTypes";
 import { describe, it, expect } from "vitest";
-import { chooseRole, createRoom, getRoomState, joinRoom, leaveRoom } from "./rooms.ts";
-
-type Player = {
-	id: string;
-	role: PlayerRole | null;
-};
-
-type Room = {
-	code: string;
-	players: Player[];
-};
+import { chooseRole, createRoom, getRoomState, joinRoom, leaveRoom } from "../rooms.ts";
 
 describe("rooms", () => {
     let roomCode = ''
