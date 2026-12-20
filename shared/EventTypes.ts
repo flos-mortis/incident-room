@@ -9,6 +9,27 @@ export interface RoomState {
 	players: RoomPlayer[];
 }
 
+export type GameStatus = 'lobby' | 'running' | 'won' | 'lost'
+
+export interface GameState {
+    status: GameStatus
+    oxygen: number
+}
+
+export type OperatorView = {
+  role: "operator";
+  status: GameStatus;
+  oxygen: number;
+};
+
+export type CrewView = {
+  role: "crewMember";
+  status: GameStatus;
+  air: "OK" | "LOW";
+};
+
+export type PlayerView = OperatorView | CrewView;
+
 export type CreateRoomResponse = {
 	ok: true;
 	code: string;
@@ -37,4 +58,5 @@ export interface ClientToServerEvents {
 export interface ServerToClientEvents {
 	roomUpdated: (room: RoomState | null) => void;
 	roomCreated: (code: string) => void;
+	gameState: (view: PlayerView) => void
 }

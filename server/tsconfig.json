@@ -9,5 +9,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "server.ts"]
+  "include": ["src/**/*.ts", "server.ts", "../shared/tick.ts"]
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import "./App.css";
 import { socket } from "./socket";
-import type { PlayerRole, RoomState } from "@incident-room/shared/EventTypes";
+import type { PlayerRole, PlayerView, RoomState } from "@incident-room/shared/EventTypes";
 
 const roles: { value: PlayerRole; label: string }[] = [
 	{ value: "crewMember", label: "Crew member" },
@@ -30,6 +30,7 @@ function App() {
 	);
 	const [room, setRoom] = useState<RoomState | null>(null);
 	const [myRole, setMyRole] = useState<PlayerRole | null>(null);
+	const [viewOxygen, setViewOxygen] = useState<string>()
 	const [connected, setConnected] = useState(socket.connected);
 	const [busy, setBusy] = useState(false);
 	const [errorMessage, setErrorMessage] = useState("");
@@ -86,10 +87,15 @@ function App() {
 			}
 		};
 
+		const onViewOxygenUpdate = (view: PlayerView) => {
+			setViewOxygen(view.role === 'crewMember' ? `Air: ${view.air}` : `Oxygen: ${view.oxygen}`)
+		}
+
 		socket.on("connect", onConnect);
 		socket.on("connect_error", onConnectError);
 		socket.on("disconnect", onDisconnect);
 		socket.on("roomUpdated", onRoomUpdated);
+		socket.on("gameState", onViewOxygenUpdate)
 
 		if (socket.connected) onConnect();
 		else socket.connect();
@@ -155,6 +161,7 @@ function App() {
 				<h1>Incident Room</h1>
 				<p>{connected ? "Connected" : "Connecting to server…"}</p>
 				{connectionError && <p role="alert">Connection failed: {connectionError}</p>}
+				<h4>{viewOxygen}</h4>
 			</header>
 
 			{room ? (

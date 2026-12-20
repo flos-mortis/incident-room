@@ -1,10 +1,22 @@
 import type { Server as HttpServer } from "node:http";
 import type {
 	ClientToServerEvents,
+	GameState,
+	PlayerRole,
 	ServerToClientEvents,
 } from "@incident-room/shared/EventTypes";
 import { Server as SocketIOServer } from "socket.io";
-import { chooseRole, createRoom, joinRoom, leaveRoom } from "./rooms.ts";
+import {
+	checkAllRolesTaken,
+	chooseRole,
+	createRoom,
+	getPureRoomState,
+	getRoomState,
+	joinRoom,
+	leaveRoom,
+} from "./rooms.ts";
+import { startGame } from "./game.ts";
+import { viewFor } from "../../shared/tick.ts";
 
 export function attachSocketHandlers(server: HttpServer) {
 	const io = new SocketIOServer<ClientToServerEvents, ServerToClientEvents>(
@@ -17,7 +29,6 @@ export function attachSocketHandlers(server: HttpServer) {
 	);
 
 	io.on("connection", (socket) => {
-		console.log("a user connected", socket.id);
 		socket.on("joinRoom", (code, ack) => {
 			const result = joinRoom(code, socket.id);
 			if (!result.ok) {
@@ -53,6 +64,10 @@ export function attachSocketHandlers(server: HttpServer) {
 			}
 			ack({ ok: true, room: result.room });
 			io.to(roomCode).emit("roomUpdated", result.room);
+
+			if (checkAllRolesTaken(roomCode)) {
+				startGame(roomCode, (state) => sendGameState(roomCode, state));
+			}
 		});
 
 		socket.on("leaveRoom", () => {
@@ -62,6 +77,17 @@ export function attachSocketHandlers(server: HttpServer) {
 			if (result.ok) io.to(roomCode).emit("roomUpdated", result.room);
 		});
 	});
+
+	const sendGameState = (code: string, state: GameState) => {
+		const room = getPureRoomState(code);
+		if (!room) return;
+
+		for (const player of room.players) {
+			if (player.role === null) continue;
+			const view = viewFor(player.role, state);
+			io.to(player.id).emit("gameState", view);
+		}
+	};
 
 	return io;
 }

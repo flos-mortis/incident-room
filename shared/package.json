@@ -6,6 +6,10 @@
     "./EventTypes": {
       "types": "./EventTypes.ts",
       "default": "./EventTypes.ts"
+    },
+    "./GameState": {
+      "types": "./GameState.ts",
+      "default": "./GameState.ts"
     }
   },
   "scripts": {

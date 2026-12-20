@@ -51,6 +51,17 @@ export function getRoomState(code: string): RoomState | undefined {
 	return room ? toRoomState(room) : undefined;
 }
 
+export function getPureRoomState(code: string): Room | undefined {
+	const room = roomMap.get(normalizeCode(code));
+	return room ? room : undefined
+}
+
+export function checkAllRolesTaken(code: string): boolean {
+	const room = roomMap.get(code)
+	if (room?.players.every(player => player.role !== null)) return true
+	return false
+}
+
 export function createRoom(): CreateRoomResponse {
 	const code = createUniqueRoomCode();
 	roomMap.set(code, { code, players: [] });
