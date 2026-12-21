@@ -6,7 +6,8 @@
     "strict": true,
     "skipLibCheck": true,
     "types": ["node"],
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["server.ts"]
+  "include": ["src/**/*.ts", "index.ts", "../shared/tick.ts"]
 }

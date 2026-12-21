@@ -1,11 +1,21 @@
 {
   "name": "incident-room",
   "private": true,
-  "workspaces": ["client", "server", "shared"],
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
   "scripts": {
-    "dev": "npm run dev --workspace client",
-    "start:server": "npm start --workspace server",
-    "build": "npm run build --workspace client",
-    "typecheck": "npm run typecheck --workspace shared && npm run typecheck --workspace server && npm run typecheck --workspace client"
+    "build": "npm run build -w client",
+    "start": "tsx server/index.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "tsx": "^4.8.1",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@ngrok/ngrok": "^1.8.1"
   }
 }
