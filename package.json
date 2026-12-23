@@ -8,7 +8,8 @@
   ],
   "scripts": {
     "build": "npm run build -w client",
-    "start": "tsx server/index.ts"
+    "start": "tsx server/index.ts",
+    "test": "vitest"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

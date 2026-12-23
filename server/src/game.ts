@@ -1,4 +1,5 @@
 import { type GameState } from "@incident-room/shared/EventTypes"
+import {createInitialState} from "@incident-room/shared/initialState"
 import { tick} from "../../shared/tick.ts"
 
 type RunningGame = {
@@ -11,7 +12,7 @@ const games = new Map<string, RunningGame>()
 export const startGame = (code: string, onUpdate: (state: GameState) => void) => {
     if (games.has(code)) return
 
-    const initial: GameState = {status: 'running', oxygen: 100}
+    const initial: GameState = createInitialState()
 
     const timer = setInterval(() => {
         const game = games.get(code)
