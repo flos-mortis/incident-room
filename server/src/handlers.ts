@@ -76,6 +76,22 @@ export function attachSocketHandlers(server: HttpServer) {
 			const result = leaveRoom(roomCode, socket.id);
 			if (result.ok) io.to(roomCode).emit("roomUpdated", result.room);
 		});
+
+		socket.on("playerAction", (action, ack) => {
+	const code = socket.data.roomCode;
+	if (!code) return ack({ ok: false, error: "NOT_IN_ROOM" });
+
+	const role = getPlayerRole(code, socket.id); // write it in rooms.ts if missing
+	if (!role) return ack({ ok: false, error: "NO_ROLE" });
+
+	// the role check also rejects unknown action types
+	if (ACTION_ROLE[action.type] !== role) {
+		return ack({ ok: false, error: "NOT_ALLOWED" });
+	}
+
+	const ok = dispatchAction(code, action);
+	ack(ok ? { ok: true } : { ok: false, error: "NO_GAME" });
+});
 	});
 
 	const sendGameState = (code: string, state: GameState) => {

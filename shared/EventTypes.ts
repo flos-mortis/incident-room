@@ -34,6 +34,7 @@ export interface GameModule {
 	temperature: number;
 	breach: boolean;
 	fire: boolean;
+	patchProgress: number;
 }
 
 export interface GameState {
@@ -42,8 +43,8 @@ export interface GameState {
 	hatches: Hatch[]
 	activeFailure: GameFailure;
 	clock: number; //number of ticks since start of the game
-	crewRoom: string;
-	//oxygen: number;
+	crewRoom: string; //id of the room where crew stands
+	crewAction: { type: "patch" } | null
 }
 
 export interface OperatorView {
@@ -69,16 +70,19 @@ export interface OpenHatchAction {
 	type: 'openHatch';
 	hatchId: string
 }
-export interface PatchBreachAction {
-	type: 'patchBreach';
-	roomId: string
-}
-export interface RestoreOxygenAction {
-	type: 'restoreOxygen';
-	roomId: string
+export interface StartPatchAction {
+	type: 'startPatch'
 }
 
-export type ActionType = CloseHatchAction | OpenHatchAction | PatchBreachAction | RestoreOxygenAction
+export interface StopPatchAction {
+	type: 'stopPatch'
+}
+
+export type PlayerAction = StartPatchAction | StopPatchAction | CloseHatchAction | OpenHatchAction
+
+export type ActionResponse =
+	| { ok: true }
+	| { ok: false; error: "NOT_IN_ROOM" | "NO_ROLE" | "NOT_ALLOWED" | "NO_GAME" };
 
 export type CreateRoomResponse = {
 	ok: true;

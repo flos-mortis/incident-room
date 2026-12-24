@@ -10,6 +10,7 @@ export const createInitialState = () => {
 			temperature: 25,
 			breach: true,
 			fire: false,
+			patchProgress: 0
 		},
 		{
 			id: "hub",
@@ -19,6 +20,7 @@ export const createInitialState = () => {
 			temperature: 25,
 			breach: false,
 			fire: false,
+			patchProgress: 0
 		},
 		{
 			id: "reactor",
@@ -28,6 +30,7 @@ export const createInitialState = () => {
 			temperature: 25,
 			breach: false,
 			fire: false,
+			patchProgress: 0
 		},
 	];
 	const hatches: Hatch[] = [
@@ -51,6 +54,7 @@ export const createInitialState = () => {
 		activeFailure: "hullBreach",
 		clock: 0,
 		crewRoom: "lab",
+		crewAction: null
 	};
 
     return initial
